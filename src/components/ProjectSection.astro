@@ -1,0 +1,201 @@
+---
+import type { Project } from '../data/projects';
+import BrowserFrame from './BrowserFrame.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import TerminalFrame from './TerminalFrame.astro';
+
+interface Props {
+  project: Project;
+  reverse?: boolean;
+}
+
+const { project, reverse = false } = Astro.props;
+---
+
+<section class:list={['project', { reverse }]} id={project.name}>
+  <div class="info">
+    <div class="heading">
+      <h2>{project.name}</h2>
+      <span class="lang">{project.language}</span>
+    </div>
+    <p class="tagline">{project.tagline}</p>
+    <ul class="features">
+      {project.features.map((feature) => <li>{feature}</li>)}
+    </ul>
+    <div class="topics">
+      {project.topics.map((topic) => <span class="topic">{topic}</span>)}
+    </div>
+    <a class="repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
+      Ver en GitHub →
+    </a>
+  </div>
+
+  <div class:list={['visual', { 'visual--api': !project.screenshots }]}>
+    {
+      project.screenshots ? (
+        <>
+          <div class="desktop-shot">
+            <BrowserFrame src={project.screenshots.desktop} alt={`${project.name} — vista de escritorio`} />
+          </div>
+          <div class="mobile-shot">
+            <PhoneFrame src={project.screenshots.mobile} alt={`${project.name} — vista mobile`} />
+          </div>
+        </>
+      ) : project.api ? (
+        <TerminalFrame
+          method={project.api.method}
+          path={project.api.path}
+          request={project.api.request}
+          response={project.api.response}
+        />
+      ) : null
+    }
+  </div>
+</section>
+
+<style>
+  .project {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    padding: var(--sp-8) 0;
+  }
+
+  .project + .project {
+    border-top: 1px solid var(--border);
+  }
+
+  .project.reverse {
+    flex-direction: row-reverse;
+  }
+
+  .info {
+    flex: 0 0 340px;
+  }
+
+  .heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    color: var(--accent);
+  }
+
+  .lang {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .tagline {
+    margin-top: var(--sp-3);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .features {
+    margin-top: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    list-style: none;
+  }
+
+  .features li {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    padding-left: var(--sp-4);
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .features li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .topics {
+    margin-top: var(--sp-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .topic {
+    font-size: var(--text-sm);
+    color: var(--accent);
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: var(--radius-sm);
+    padding: 2px var(--sp-2);
+  }
+
+  .repo-link {
+    display: inline-block;
+    margin-top: var(--sp-5);
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--text-base);
+    border-bottom: 1px solid var(--border-hover);
+  }
+
+  .repo-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .visual {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: var(--sp-4) var(--sp-9) var(--sp-9);
+  }
+
+  .desktop-shot {
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+  }
+
+  .mobile-shot {
+    position: absolute;
+    right: -14px;
+    bottom: -28px;
+    width: 128px;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+  }
+
+  .project.reverse .mobile-shot {
+    right: auto;
+    left: -14px;
+    transform: rotate(4deg);
+  }
+
+  .visual--api {
+    max-width: 480px;
+    padding: 0;
+  }
+
+  @media (max-width: 900px) {
+    .project,
+    .project.reverse {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .info {
+      flex-basis: auto;
+    }
+
+    .visual {
+      padding: var(--sp-9) var(--sp-6) var(--sp-8);
+    }
+
+    .mobile-shot {
+      max-width: 150px;
+    }
+  }
+</style>

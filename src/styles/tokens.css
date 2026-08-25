@@ -1,0 +1,53 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #131518;
+  --bg-card:      #1b1e21;
+  --bg-muted:     #24272b;
+  --border:       #323538;
+  --border-hover: #494d52;
+
+  --text:           #f2f2f3;
+  --text-secondary: #a5a8ac;
+  --text-muted:     #8c9096;
+
+  --green:        #46b25e;
+  --green-bg:     rgba(70,178,94,0.15);
+  --green-border: rgba(70,178,94,0.4);
+
+  --accent:    var(--green);
+  --shadow-cta: 0 1px 3px rgba(70,178,94,0.3), 0 4px 12px rgba(70,178,94,0.22);
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-hero: 40px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  22px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --radius:    16px;
+  --radius-sm: 10px;
+
+  --max-width: 1180px;
+}
+
+html, body { touch-action: pan-x pan-y pinch-zoom; }
+body {
+  font-family: var(--font-mono);
+  font-optical-sizing: auto;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,101 @@
+export interface Project {
+  name: string;
+  tagline: string;
+  url: string;
+  language: string;
+  topics: string[];
+  features: string[];
+  screenshots?: { desktop: string; mobile: string };
+  api?: { method: string; path: string; request?: string; response: string };
+}
+
+export const projects: Project[] = [
+  {
+    name: 'moni',
+    tagline:
+      'Tracker de finanzas personales self-hosted — transacciones, deudas, inversiones y activos en un solo dashboard.',
+    url: 'https://github.com/juanhdzma/moni',
+    language: 'JavaScript',
+    topics: ['docker', 'self-hosted', 'personal-finance', 'expense-tracker'],
+    features: [
+      'Dashboard con patrimonio neto, totales por categoría y próximas operaciones proyectadas',
+      'Deudas (créditos y tarjetas) con cuotas, intereses y liquidación',
+      'Inversiones fixed-rate y variables con tracking de rendimiento',
+    ],
+    screenshots: {
+      desktop: '/assets/screenshots/moni/desktop.png',
+      mobile: '/assets/screenshots/moni/mobile.png',
+    },
+  },
+  {
+    name: 'stocki',
+    tagline:
+      'Watchlist de research bursátil — fundamentales, insider trades y un score compuesto por ticker.',
+    url: 'https://github.com/juanhdzma/stocki',
+    language: 'Python',
+    topics: ['docker', 'self-hosted', 'investing', 'stock-market'],
+    features: [
+      'Score compuesto por Growth/Quality/Insiders/Valuation con señal de buy-target',
+      'Datos de Yahoo Finance y OpenInsider, refrescables por ticker',
+      'Vista de detalle por ticker: price target, revenue/net income, ratios clave',
+    ],
+    screenshots: {
+      desktop: '/assets/screenshots/stocki/desktop.png',
+      mobile: '/assets/screenshots/stocki/mobile.png',
+    },
+  },
+  {
+    name: 'fondi',
+    tagline:
+      'Dashboard para un fondo de inversión mutuo entre varios participantes — shares, valor y retornos en USD/COP.',
+    url: 'https://github.com/juanhdzma/fondi',
+    language: 'JavaScript',
+    topics: ['docker', 'self-hosted', 'dashboard', 'mutual-fund'],
+    features: [
+      'Modelo de "shares": cada aporte/retiro compra participaciones al precio del momento',
+      'Ganancia acumulada del fondo y de cada participante, en USD y COP',
+      'Panel admin con registro de movimientos y export/import a .xlsx',
+    ],
+    screenshots: {
+      desktop: '/assets/screenshots/fondi/desktop.png',
+      mobile: '/assets/screenshots/fondi/mobile.png',
+    },
+  },
+  {
+    name: 'publi',
+    tagline:
+      'Sitio de lectura personal — resúmenes de libros, ensayos y citas. Publicar es agregar un .md y pushear.',
+    url: 'https://github.com/juanhdzma/publi',
+    language: 'Astro',
+    topics: ['blog', 'docker', 'self-hosted', 'static-site'],
+    features: [
+      'Sin CMS ni base de datos: el contenido vive versionado en git como markdown',
+      'Libros, ensayos y citas sueltas, organizados por categoría con tags',
+      'Astro + Tailwind, output 100% estático servido por nginx',
+    ],
+    screenshots: {
+      desktop: '/assets/screenshots/publi/desktop.png',
+      mobile: '/assets/screenshots/publi/mobile.png',
+    },
+  },
+  {
+    name: 'automati',
+    tagline:
+      'Hub de automatización personal — un API sobre Home Assistant para toggles, timers y datos de widgets iOS.',
+    url: 'https://github.com/juanhdzma/automati',
+    language: 'Python',
+    topics: ['docker', 'home-automation', 'self-hosted', 'ios-widgets'],
+    features: [
+      'Reemplaza una carpeta de scripts sueltos por un único API con schema fijo',
+      'Timers de apagado idempotentes: sin estado que romper si el device ya se apagó a mano',
+      'Sin frontend — solo API, consumida por un widget de iOS y Home Assistant',
+    ],
+    api: {
+      method: 'POST',
+      path: '/smart-home/timer',
+      request: '{ "item": "fan", "seconds": 7200 }',
+      response:
+        '{ "item": "fan", "label": "Ventilador", "entity_id": "switch.ventilador",\n  "previous_state": "off", "state": "on", "off_at": "2026-08-25T22:15:00Z" }',
+    },
+  },
+];

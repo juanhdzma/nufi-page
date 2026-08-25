@@ -1,0 +1,5 @@
+services:
+  nufi-page:
+    image: ghcr.io/juanhdzma/nufi-page:latest
+    container_name: nufi-page
+    restart: unless-stopped
