@@ -2,6 +2,8 @@ export interface Project {
   name: string;
   tagline: string;
   url: string;
+  liveUrl?: string;
+  liveMock?: boolean;
   language: string;
   topics: string[];
   features: string[];
@@ -11,7 +13,28 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'publi',
+    liveUrl: 'https://example.com',
+    liveMock: false,
+    tagline:
+      'Mis resúmenes de los libros que leo, mis ensayos y mis opiniones sueltas — todo escrito por mí, publicado con un .md y un push.',
+    url: 'https://github.com/juanhdzma/publi',
+    language: 'Astro',
+    topics: ['blog', 'docker', 'self-hosted', 'static-site'],
+    features: [
+      'Resúmenes con mi propia opinión de cada libro, no un abstract genérico',
+      'Ensayos y citas sueltas que voy escribiendo, organizados por categoría',
+      'Sin CMS ni base de datos: el contenido vive versionado en git como markdown',
+    ],
+    screenshots: {
+      desktop: '/assets/screenshots/publi/desktop.png',
+      mobile: '/assets/screenshots/publi/mobile.png',
+    },
+  },
+  {
     name: 'moni',
+    liveUrl: 'https://example.com',
+    liveMock: true,
     tagline:
       'Tracker de finanzas personales self-hosted — transacciones, deudas, inversiones y activos en un solo dashboard.',
     url: 'https://github.com/juanhdzma/moni',
@@ -29,6 +52,8 @@ export const projects: Project[] = [
   },
   {
     name: 'stocki',
+    liveUrl: 'https://example.com',
+    liveMock: true,
     tagline:
       'Watchlist de research bursátil — fundamentales, insider trades y un score compuesto por ticker.',
     url: 'https://github.com/juanhdzma/stocki',
@@ -46,6 +71,8 @@ export const projects: Project[] = [
   },
   {
     name: 'fondi',
+    liveUrl: 'https://example.com',
+    liveMock: true,
     tagline:
       'Dashboard para un fondo de inversión mutuo entre varios participantes — shares, valor y retornos en USD/COP.',
     url: 'https://github.com/juanhdzma/fondi',
@@ -59,23 +86,6 @@ export const projects: Project[] = [
     screenshots: {
       desktop: '/assets/screenshots/fondi/desktop.png',
       mobile: '/assets/screenshots/fondi/mobile.png',
-    },
-  },
-  {
-    name: 'publi',
-    tagline:
-      'Sitio de lectura personal — resúmenes de libros, ensayos y citas. Publicar es agregar un .md y pushear.',
-    url: 'https://github.com/juanhdzma/publi',
-    language: 'Astro',
-    topics: ['blog', 'docker', 'self-hosted', 'static-site'],
-    features: [
-      'Sin CMS ni base de datos: el contenido vive versionado en git como markdown',
-      'Libros, ensayos y citas sueltas, organizados por categoría con tags',
-      'Astro + Tailwind, output 100% estático servido por nginx',
-    ],
-    screenshots: {
-      desktop: '/assets/screenshots/publi/desktop.png',
-      mobile: '/assets/screenshots/publi/mobile.png',
     },
   },
   {

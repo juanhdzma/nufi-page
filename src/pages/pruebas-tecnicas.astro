@@ -6,13 +6,13 @@ import { technicalTests } from '../data/technicalTests';
 ---
 
 <BaseLayout
-  title="Juan Hernández — Pruebas técnicas"
+  title="Nufi — Pruebas técnicas"
   description="Pruebas técnicas resueltas para procesos de selección: backend, data engineering y data science."
 >
   <NavBar active="tests" />
 
   <header class="hero">
-    <p class="eyebrow">juanhdzma</p>
+    <p class="eyebrow">Nufi</p>
     <h1>Pruebas técnicas</h1>
     <p class="subtitle">
       Ejercicios resueltos para procesos de selección — cada uno con su propio enfoque y trade-offs, documentados en el repo.
@@ -22,11 +22,6 @@ import { technicalTests } from '../data/technicalTests';
   <main class="tests">
     {technicalTests.map((test, i) => <TestCard test={test} index={i} />)}
   </main>
-
-  <footer>
-    <p>Juan Hernández · {new Date().getFullYear()}</p>
-    <a href="https://github.com/juanhdzma" target="_blank" rel="noopener noreferrer">github.com/juanhdzma</a>
-  </footer>
 </BaseLayout>
 
 <style>
@@ -60,25 +55,6 @@ import { technicalTests } from '../data/technicalTests';
   .tests {
     max-width: 880px;
     margin: 0 auto;
-    padding: 0 var(--sp-6) var(--sp-9);
-  }
-
-  footer {
-    text-align: center;
-    padding: var(--sp-7) var(--sp-5) var(--sp-9);
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-  }
-
-  footer a {
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    color: var(--accent);
+    padding: 0 var(--sp-6) var(--sp-10);
   }
 </style>

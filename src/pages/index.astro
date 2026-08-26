@@ -6,14 +6,14 @@ import { projects } from '../data/projects';
 ---
 
 <BaseLayout
-  title="Juan Hernández — Proyectos"
+  title="Nufi — Proyectos"
   description="Proyectos personales self-hosted: finanzas, inversiones, automatización y más."
 >
   <NavBar active="projects" />
 
   <header class="hero" id="top">
     <div class="glow"></div>
-    <p class="eyebrow">juanhdzma</p>
+    <p class="eyebrow">Nufi</p>
     <h1>Proyectos personales, self-hosted de punta a punta</h1>
     <p class="subtitle">
       Python, JavaScript y Docker — cada uno corriendo en mi propio servidor, sin depender de nadie más.
@@ -28,11 +28,6 @@ import { projects } from '../data/projects';
   <main class="projects">
     {projects.map((project, i) => <ProjectSection project={project} reverse={i % 2 === 1} />)}
   </main>
-
-  <footer>
-    <p>Juan Hernández · {new Date().getFullYear()}</p>
-    <a href="https://github.com/juanhdzma" target="_blank" rel="noopener noreferrer">github.com/juanhdzma</a>
-  </footer>
 </BaseLayout>
 
 <style>
@@ -106,26 +101,7 @@ import { projects } from '../data/projects';
   .projects {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 var(--sp-6) var(--sp-8);
-  }
-
-  footer {
-    text-align: center;
-    padding: var(--sp-7) var(--sp-5) var(--sp-9);
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-  }
-
-  footer a {
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    color: var(--accent);
+    padding: 0 var(--sp-6) var(--sp-9);
   }
 
   @media (max-width: 600px) {

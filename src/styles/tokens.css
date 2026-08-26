@@ -15,8 +15,14 @@
   --green-bg:     rgba(70,178,94,0.15);
   --green-border: rgba(70,178,94,0.4);
 
+  --warning:        #f0a020;
+  --warning-bg:     rgba(240,160,32,0.15);
+  --warning-border: rgba(240,160,32,0.4);
+
   --accent:    var(--green);
-  --shadow-cta: 0 1px 3px rgba(70,178,94,0.3), 0 4px 12px rgba(70,178,94,0.22);
+  --cta-fg:    #ffffff;
+  --shadow-cta:       0 1px 3px rgba(70,178,94,0.3), 0 4px 12px rgba(70,178,94,0.22);
+  --shadow-cta-hover: 0 2px 6px rgba(70,178,94,0.35), 0 6px 18px rgba(70,178,94,0.28);
 
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 

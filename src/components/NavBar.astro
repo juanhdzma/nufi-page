@@ -7,7 +7,7 @@ const { active } = Astro.props;
 ---
 
 <nav class="nav">
-  <a class="brand" href="/">juanhdzma</a>
+  <a class="brand" href="/">Nufi</a>
   <ul class="tabs">
     <li>
       <a href="/" aria-current={active === 'projects' ? 'page' : undefined}>Proyectos</a>
@@ -16,9 +16,6 @@ const { active } = Astro.props;
       <a href="/pruebas-tecnicas" aria-current={active === 'tests' ? 'page' : undefined}>Pruebas técnicas</a>
     </li>
   </ul>
-  <a class="github" href="https://github.com/juanhdzma" target="_blank" rel="noopener noreferrer">
-    GitHub ↗
-  </a>
 </nav>
 
 <style>
@@ -68,18 +65,6 @@ const { active } = Astro.props;
     border-bottom-color: var(--accent);
   }
 
-  .github {
-    margin-left: auto;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: var(--text-base);
-    white-space: nowrap;
-  }
-
-  .github:hover {
-    color: var(--accent);
-  }
-
   @media (max-width: 480px) {
     .nav {
       gap: var(--sp-2);
@@ -91,8 +76,7 @@ const { active } = Astro.props;
     }
 
     .brand,
-    .tabs a,
-    .github {
+    .tabs a {
       font-size: var(--text-sm);
     }
   }

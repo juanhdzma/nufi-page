@@ -25,9 +25,23 @@ const { project, reverse = false } = Astro.props;
     <div class="topics">
       {project.topics.map((topic) => <span class="topic">{topic}</span>)}
     </div>
-    <a class="repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
-      Ver en GitHub →
-    </a>
+    <div class="links">
+      {
+        project.liveUrl && (
+          <a
+            class:list={['live-link', { mock: project.liveMock }]}
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {project.liveMock ? 'Ir al mock →' : 'Ir a la página →'}
+          </a>
+        )
+      }
+      <a class="repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
+        Ver en GitHub →
+      </a>
+    </div>
   </div>
 
   <div class:list={['visual', { 'visual--api': !project.screenshots }]}>
@@ -134,9 +148,15 @@ const { project, reverse = false } = Astro.props;
     padding: 2px var(--sp-2);
   }
 
-  .repo-link {
-    display: inline-block;
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
     margin-top: var(--sp-5);
+  }
+
+  .repo-link {
     color: var(--text);
     text-decoration: none;
     font-size: var(--text-base);
@@ -146,6 +166,32 @@ const { project, reverse = false } = Astro.props;
   .repo-link:hover {
     color: var(--accent);
     border-color: var(--accent);
+  }
+
+  .live-link {
+    color: var(--cta-fg);
+    background: var(--accent);
+    text-decoration: none;
+    font-size: var(--text-base);
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-cta);
+  }
+
+  .live-link:hover {
+    box-shadow: var(--shadow-cta-hover);
+  }
+
+  .live-link.mock {
+    color: var(--warning);
+    background: transparent;
+    border: 1px dashed var(--warning-border);
+    box-shadow: none;
+  }
+
+  .live-link.mock:hover {
+    background: var(--warning-bg);
+    box-shadow: none;
   }
 
   .visual {
