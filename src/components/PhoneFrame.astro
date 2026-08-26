@@ -8,36 +8,33 @@ const { src, alt } = Astro.props;
 ---
 
 <div class="frame">
-  <div class="notch"></div>
-  <img src={src} alt={alt} loading="lazy" />
+  <div class="screen">
+    <img src={src} alt={alt} loading="lazy" />
+  </div>
 </div>
 
 <style>
   .frame {
-    position: relative;
     border: 1px solid var(--border);
-    border-radius: 24px;
-    overflow: hidden;
+    border-radius: 20px;
     background: var(--bg-card);
+    padding: 4px;
     max-width: 220px;
     margin-inline: auto;
   }
 
-  .notch {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 48px;
-    height: 6px;
-    border-radius: 4px;
-    background: var(--border-hover);
-    z-index: 1;
+  .screen {
+    aspect-ratio: 390 / 844;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg);
   }
 
   img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 </style>
