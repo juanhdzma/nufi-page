@@ -1,0 +1,192 @@
+---
+import type { TechnicalTest } from '../data/technicalTests';
+
+interface Props {
+  test: TechnicalTest;
+  index: number;
+}
+
+const { test, index } = Astro.props;
+const num = String(index + 1).padStart(2, '0');
+---
+
+<a class="row" href={test.url} target="_blank" rel="noopener noreferrer" style={`--brand: ${test.color}`}>
+  <span class="num">{num}</span>
+
+  <div class="logo-wrap">
+    <div class="glow"></div>
+    <img class="logo" src={test.logo} alt={`${test.company} logo`} loading="lazy" />
+  </div>
+
+  <div class="content">
+    <div class="heading">
+      <div>
+        <p class="company">{test.company}</p>
+        <h2>{test.role}</h2>
+      </div>
+      <span class="lang">{test.language}</span>
+    </div>
+    <p class="tagline">{test.tagline}</p>
+    <div class="footer">
+      <div class="stack">
+        {test.stack.map((tech) => <span class="tech">{tech}</span>)}
+      </div>
+      <span class="repo-link">Ver repo →</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-7);
+    padding: var(--sp-7) 0;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--border);
+  }
+
+  .num {
+    flex-shrink: 0;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--bg-muted);
+    transition: color 0.2s ease;
+  }
+
+  .row:hover .num {
+    color: var(--border-hover);
+  }
+
+  .logo-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .glow {
+    position: absolute;
+    inset: -16px;
+    background: radial-gradient(circle, var(--brand), transparent 70%);
+    opacity: 0.25;
+    filter: blur(6px);
+    transition: opacity 0.2s ease;
+  }
+
+  .row:hover .glow {
+    opacity: 0.45;
+  }
+
+  .logo {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .company {
+    font-size: var(--text-sm);
+    color: var(--brand);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-top: var(--sp-1);
+    font-size: var(--text-xl);
+  }
+
+  .lang {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .tagline {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 640px;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .tech {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px var(--sp-2);
+  }
+
+  .repo-link {
+    font-size: var(--text-base);
+    color: var(--text-muted);
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .row:hover .repo-link {
+    color: var(--brand);
+    border-color: var(--brand);
+  }
+
+  @media (max-width: 700px) {
+    .row {
+      align-items: flex-start;
+      gap: var(--sp-4);
+    }
+
+    .num {
+      display: none;
+    }
+
+    .logo-wrap,
+    .logo {
+      width: 48px;
+      height: 48px;
+      margin-top: 2px;
+    }
+
+    .heading {
+      flex-direction: column;
+    }
+  }
+</style>

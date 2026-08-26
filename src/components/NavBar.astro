@@ -1,23 +1,20 @@
 ---
-import type { Project } from '../data/projects';
-
 interface Props {
-  projects: Project[];
+  active: 'projects' | 'tests';
 }
 
-const { projects } = Astro.props;
+const { active } = Astro.props;
 ---
 
 <nav class="nav">
-  <a class="brand" href="#top">juanhdzma</a>
-  <ul class="links">
-    {
-      projects.map((project) => (
-        <li>
-          <a href={`#${project.name}`}>{project.name}</a>
-        </li>
-      ))
-    }
+  <a class="brand" href="/">juanhdzma</a>
+  <ul class="tabs">
+    <li>
+      <a href="/" aria-current={active === 'projects' ? 'page' : undefined}>Proyectos</a>
+    </li>
+    <li>
+      <a href="/pruebas-tecnicas" aria-current={active === 'tests' ? 'page' : undefined}>Pruebas técnicas</a>
+    </li>
   </ul>
   <a class="github" href="https://github.com/juanhdzma" target="_blank" rel="noopener noreferrer">
     GitHub ↗
@@ -46,21 +43,29 @@ const { projects } = Astro.props;
     font-size: var(--text-lg);
   }
 
-  .links {
+  .tabs {
     display: flex;
-    gap: var(--sp-5);
+    gap: var(--sp-6);
     list-style: none;
-    flex: 1;
   }
 
-  .links a {
+  .tabs a {
+    display: inline-block;
     color: var(--text-secondary);
     text-decoration: none;
     font-size: var(--text-base);
+    white-space: nowrap;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
   }
 
-  .links a:hover {
+  .tabs a:hover {
+    color: var(--text);
+  }
+
+  .tabs a[aria-current='page'] {
     color: var(--accent);
+    border-bottom-color: var(--accent);
   }
 
   .github {
@@ -75,9 +80,20 @@ const { projects } = Astro.props;
     color: var(--accent);
   }
 
-  @media (max-width: 800px) {
-    .links {
-      display: none;
+  @media (max-width: 480px) {
+    .nav {
+      gap: var(--sp-2);
+      padding: var(--sp-3) var(--sp-3);
+    }
+
+    .tabs {
+      gap: var(--sp-3);
+    }
+
+    .brand,
+    .tabs a,
+    .github {
+      font-size: var(--text-sm);
     }
   }
 </style>

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NavBar from '../components/NavBar.astro';
+import TestCard from '../components/TestCard.astro';
+import { technicalTests } from '../data/technicalTests';
+---
+
+<BaseLayout
+  title="Juan Hernández — Pruebas técnicas"
+  description="Pruebas técnicas resueltas para procesos de selección: backend, data engineering y data science."
+>
+  <NavBar active="tests" />
+
+  <header class="hero">
+    <p class="eyebrow">juanhdzma</p>
+    <h1>Pruebas técnicas</h1>
+    <p class="subtitle">
+      Ejercicios resueltos para procesos de selección — cada uno con su propio enfoque y trade-offs, documentados en el repo.
+    </p>
+  </header>
+
+  <main class="tests">
+    {technicalTests.map((test, i) => <TestCard test={test} index={i} />)}
+  </main>
+
+  <footer>
+    <p>Juan Hernández · {new Date().getFullYear()}</p>
+    <a href="https://github.com/juanhdzma" target="_blank" rel="noopener noreferrer">github.com/juanhdzma</a>
+  </footer>
+</BaseLayout>
+
+<style>
+  .hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--sp-8) var(--sp-6) var(--sp-7);
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: var(--text-base);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    margin-top: var(--sp-4);
+    font-size: var(--text-hero);
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    margin-top: var(--sp-4);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .tests {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 var(--sp-6) var(--sp-9);
+  }
+
+  footer {
+    text-align: center;
+    padding: var(--sp-7) var(--sp-5) var(--sp-9);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    color: var(--accent);
+  }
+</style>
