@@ -1,6 +1,6 @@
 import { repoUrl } from './constants';
 
-export interface ApiExample {
+export interface TerminalExample {
   method: string;
   path: string;
   request?: string;
@@ -15,7 +15,7 @@ export interface LiveLink {
 
 export type ProjectVisual =
   | { kind: 'screenshots'; desktop: string; mobile: string }
-  | ({ kind: 'api' } & ApiExample);
+  | ({ kind: 'terminal' } & TerminalExample);
 
 export interface Project {
   name: string;
@@ -50,7 +50,7 @@ type ProjectInput = Omit<Project, 'url' | 'reverse'>;
 const projectInputs: ProjectInput[] = [
   {
     name: 'publi',
-    live: live('site'),
+    live: live('site', 'https://publi.nufi.com.co'),
     tagline:
       'Mis resúmenes de los libros que leo, mis ensayos y mis opiniones sueltas — todo escrito por mí, publicado con un .md y un push.',
     language: 'Astro',
@@ -116,12 +116,31 @@ const projectInputs: ProjectInput[] = [
       'Sin frontend — solo API, consumida por un widget de iOS y Home Assistant',
     ],
     visual: {
-      kind: 'api',
+      kind: 'terminal',
       method: 'POST',
       path: '/smart-home/timer',
       request: '{ "item": "fan", "seconds": 7200 }',
       response:
         '{ "item": "fan", "label": "Ventilador", "entity_id": "switch.ventilador",\n  "previous_state": "off", "state": "on", "off_at": "2026-08-25T22:15:00Z" }',
+    },
+  },
+  {
+    name: 'home-server',
+    tagline:
+      'Mi servidor casero como código — cada servicio es un docker-compose.yml que Portainer despliega directo desde git.',
+    language: 'Shell',
+    topics: ['docker-compose', 'homelab', 'self-hosted', 'infrastructure-as-code'],
+    features: [
+      'Reverse proxy con TLS, DNS local con Pi-hole y VPN con WireGuard: solo un puerto abierto al internet',
+      'Backups cifrados cada noche de todos los volúmenes a Cloudflare R2',
+      'Watchtower actualiza las imágenes cada noche y avisa por Telegram',
+    ],
+    visual: {
+      kind: 'terminal',
+      method: '$',
+      path: 'ls',
+      response:
+        'infra  portainer  vpn  monitoring  watchtower\ndbms   automati   crewi  fondi       moni',
     },
   },
 ];

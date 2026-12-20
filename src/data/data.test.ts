@@ -58,7 +58,7 @@ describe('technical tests', () => {
 describe('site', () => {
   it('counts projects in the hero stats and lists their languages', () => {
     expect(projectsHero.stats[0]).toEqual({ value: String(projects.length), label: 'proyectos' });
-    expect(projectsHero.subtitle).toMatch(/^Astro, Docker, JavaScript y Python — /);
+    expect(projectsHero.subtitle).toMatch(/^Astro, Docker, JavaScript, Python y Shell — /);
   });
 
   it('has unique nav tab ids and hrefs', () => {

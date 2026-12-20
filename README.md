@@ -1,6 +1,6 @@
 # nufi-page
 
-Landing personal con los proyectos self-hosted (moni, stocki, fondi, publi, automati) y las pruebas técnicas resueltas. Astro + Tailwind CSS v4, salida estática servida por nginx en un contenedor.
+Landing personal con los proyectos self-hosted (moni, stocki, fondi, publi, automati, home-server) y las pruebas técnicas resueltas. Astro + Tailwind CSS v4, salida estática servida por nginx en un contenedor.
 
 ## Requisitos
 
