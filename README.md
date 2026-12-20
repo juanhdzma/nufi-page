@@ -1,21 +1,34 @@
 # nufi-page
 
-Personal landing page showcasing self-hosted projects (moni, stocki, fondi, publi, automati). Astro, static output, served by nginx in a container.
+Landing personal con los proyectos self-hosted (moni, stocki, fondi, publi, automati) y las pruebas técnicas resueltas. Astro + Tailwind CSS v4, salida estática servida por nginx en un contenedor.
 
-## Running locally
+## Requisitos
+
+- Node >= 22.23.4
+
+## Desarrollo
 
 ```sh
 npm install
 npm run dev
 ```
 
-## Building
+## Scripts
 
-```sh
-npm run build
-npm run preview
-```
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm test` | Tests de la data (Vitest) |
+| `npm run build` | Build estático en `dist/` |
+| `npm run preview` | Sirve `dist/` localmente |
 
-## Deploying
+## Estructura
 
-On every push to `master`, GitHub Actions builds and pushes the image to `ghcr.io/juanhdzma/nufi-page`. Pulling and redeploying (Portainer on the home server) stays manual.
+- `src/data/`: contenido de proyectos y pruebas técnicas.
+- `src/components/`, `src/pages/`, `src/layouts/`: UI.
+- `src/styles/global.css`: tokens de Tailwind (`@theme`) y fuentes.
+- `deploy/`: Dockerfile, `nginx.conf` y `docker-compose.yml`.
+
+## Deploy
+
+En cada push a `master`, GitHub Actions corre `npm test` y `npm run build`, y publica la imagen en `ghcr.io/juanhdzma/nufi-page` (`deploy/Dockerfile`). El pull y redeploy en Portainer (servidor casero) sigue siendo manual.

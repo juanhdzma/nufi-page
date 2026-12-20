@@ -1,60 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NavBar from '../components/NavBar.astro';
+import PageHero from '../components/PageHero.astro';
 import TestCard from '../components/TestCard.astro';
-import { technicalTests } from '../data/technicalTests';
+import { pageTitle } from '../data/site';
+import { technicalTests, technicalTestsHero } from '../data/technicalTests';
 ---
 
 <BaseLayout
-  title="Nufi — Pruebas técnicas"
+  title={pageTitle('Pruebas técnicas')}
   description="Pruebas técnicas resueltas para procesos de selección: backend, data engineering y data science."
 >
   <NavBar active="tests" />
 
-  <header class="hero">
-    <p class="eyebrow">Nufi</p>
-    <h1>Pruebas técnicas</h1>
-    <p class="subtitle">
-      Ejercicios resueltos para procesos de selección — cada uno con su propio enfoque y trade-offs, documentados en el repo.
-    </p>
-  </header>
+  <PageHero title={technicalTestsHero.title} subtitle={technicalTestsHero.subtitle} />
 
-  <main class="tests">
-    {technicalTests.map((test, i) => <TestCard test={test} index={i} />)}
+  <main class="mx-auto max-w-220 px-8 pb-16">
+    {technicalTests.map((test) => <TestCard test={test} />)}
   </main>
 </BaseLayout>
-
-<style>
-  .hero {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: var(--sp-8) var(--sp-6) var(--sp-7);
-    text-align: center;
-  }
-
-  .eyebrow {
-    font-size: var(--text-base);
-    color: var(--accent);
-    letter-spacing: 0.08em;
-  }
-
-  .hero h1 {
-    margin-top: var(--sp-4);
-    font-size: var(--text-hero);
-    letter-spacing: -0.02em;
-  }
-
-  .subtitle {
-    margin-top: var(--sp-4);
-    font-size: var(--text-lg);
-    color: var(--text-secondary);
-    max-width: 560px;
-    margin-inline: auto;
-  }
-
-  .tests {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 var(--sp-6) var(--sp-10);
-  }
-</style>

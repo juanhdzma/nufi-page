@@ -1,0 +1,22 @@
+---
+import { SITE_NAME } from '../data/constants';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  id?: string;
+}
+
+const { title, subtitle, id } = Astro.props;
+---
+
+<header class="relative mx-auto max-w-page overflow-clip px-8 pt-16 pb-12 text-center" id={id}>
+  <div
+    class="pointer-events-none absolute top-[-120px] left-1/2 -z-10 h-80 w-160 -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--color-accent)_15%,transparent),transparent_70%)]"
+  >
+  </div>
+  <p class="text-sm tracking-[0.08em] text-accent">{SITE_NAME}</p>
+  <h1 class="mx-auto mt-4 max-w-180 text-hero leading-[1.15] tracking-tight">{title}</h1>
+  <p class="mx-auto mt-4 max-w-140 text-base text-fg-2">{subtitle}</p>
+  <slot />
+</header>

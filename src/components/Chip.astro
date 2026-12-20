@@ -1,0 +1,14 @@
+---
+interface Props {
+  variant: 'accent' | 'neutral';
+}
+
+const { variant } = Astro.props;
+
+const variants = {
+  accent: 'border-accent/40 bg-accent/15 text-accent',
+  neutral: 'border-line bg-muted text-fg-2',
+};
+---
+
+<span class:list={['rounded-sm border px-2 py-0.5 text-xs', variants[variant]]}><slot /></span>

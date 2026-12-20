@@ -1,63 +1,14 @@
 ---
-interface Props {
-  method: string;
-  path: string;
-  request?: string;
-  response: string;
-}
+import type { ApiExample } from '../data/projects';
+import WindowFrame from './WindowFrame.astro';
+
+type Props = ApiExample;
 
 const { method, path, request, response } = Astro.props;
 ---
 
-<div class="frame">
-  <div class="bar">
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-  </div>
-  <pre><code><span class="method">{method}</span> {path}
-{request && <><span class="muted">&gt; </span>{request}
-</>}<span class="muted">&lt; </span>{response}</code></pre>
-</div>
-
-<style>
-  .frame {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    background: var(--bg-card);
-  }
-
-  .bar {
-    display: flex;
-    gap: 6px;
-    padding: var(--sp-2) var(--sp-3);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--border-hover);
-  }
-
-  pre {
-    margin: 0;
-    padding: var(--sp-4);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--text-secondary);
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .method {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .muted {
-    color: var(--text-muted);
-  }
-</style>
+<WindowFrame>
+  <pre class="m-0 whitespace-pre-wrap break-words p-4 text-xs leading-relaxed text-fg-2"><code><span class="font-bold text-accent">{method}</span> {path}
+{request && <><span class="text-fg-3">&gt; </span>{request}
+</>}<span class="text-fg-3">&lt; </span>{response}</code></pre>
+</WindowFrame>

@@ -1,83 +1,31 @@
 ---
+import { SITE_NAME } from '../data/constants';
+import { navTabs, type NavTabId } from '../data/site';
+
 interface Props {
-  active: 'projects' | 'tests';
+  active: NavTabId;
 }
 
 const { active } = Astro.props;
 ---
 
-<nav class="nav">
-  <a class="brand" href="/">Nufi</a>
-  <ul class="tabs">
-    <li>
-      <a href="/" aria-current={active === 'projects' ? 'page' : undefined}>Proyectos</a>
-    </li>
-    <li>
-      <a href="/pruebas-tecnicas" aria-current={active === 'tests' ? 'page' : undefined}>Pruebas técnicas</a>
-    </li>
+<nav
+  class="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-bg/85 px-3 py-3 backdrop-blur-md min-[481px]:gap-8 min-[481px]:p-4 min-[481px]:px-8"
+>
+  <a class="text-xs font-bold text-fg no-underline min-[481px]:text-base" href="/">{SITE_NAME}</a>
+  <ul class="flex list-none gap-3 min-[481px]:gap-8">
+    {
+      navTabs.map((tab) => (
+        <li>
+          <a
+            class="inline-block whitespace-nowrap border-b-2 border-transparent py-2 text-xs text-fg-2 no-underline hover:text-fg aria-[current=page]:border-accent aria-[current=page]:text-accent min-[481px]:text-sm"
+            href={tab.href}
+            aria-current={tab.id === active ? 'page' : undefined}
+          >
+            {tab.label}
+          </a>
+        </li>
+      ))
+    }
   </ul>
 </nav>
-
-<style>
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: var(--sp-6);
-    padding: var(--sp-4) var(--sp-6);
-    background: rgba(19, 21, 24, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .brand {
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: var(--text-lg);
-  }
-
-  .tabs {
-    display: flex;
-    gap: var(--sp-6);
-    list-style: none;
-  }
-
-  .tabs a {
-    display: inline-block;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: var(--text-base);
-    white-space: nowrap;
-    padding-bottom: 2px;
-    border-bottom: 2px solid transparent;
-  }
-
-  .tabs a:hover {
-    color: var(--text);
-  }
-
-  .tabs a[aria-current='page'] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  @media (max-width: 480px) {
-    .nav {
-      gap: var(--sp-2);
-      padding: var(--sp-3) var(--sp-3);
-    }
-
-    .tabs {
-      gap: var(--sp-3);
-    }
-
-    .brand,
-    .tabs a {
-      font-size: var(--text-sm);
-    }
-  }
-</style>

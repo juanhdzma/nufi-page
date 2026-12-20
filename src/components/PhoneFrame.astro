@@ -7,34 +7,8 @@ interface Props {
 const { src, alt } = Astro.props;
 ---
 
-<div class="frame">
-  <div class="screen">
-    <img src={src} alt={alt} loading="lazy" />
+<div class="mx-auto max-w-55 rounded-[20px] border border-line bg-card p-1">
+  <div class="aspect-[390/844] overflow-hidden rounded-md bg-bg">
+    <img class="block size-full object-cover object-top" src={src} alt={alt} loading="lazy" decoding="async" />
   </div>
 </div>
-
-<style>
-  .frame {
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--bg-card);
-    padding: 4px;
-    max-width: 220px;
-    margin-inline: auto;
-  }
-
-  .screen {
-    aspect-ratio: 390 / 844;
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--bg);
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-</style>

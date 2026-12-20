@@ -1,24 +1,58 @@
+import { repoUrl } from './constants';
+
+export interface ApiExample {
+  method: string;
+  path: string;
+  request?: string;
+  response: string;
+}
+
+export interface LiveLink {
+  url: string;
+  kind: 'site' | 'mock';
+  label: string;
+}
+
+export type ProjectVisual =
+  | { kind: 'screenshots'; desktop: string; mobile: string }
+  | ({ kind: 'api' } & ApiExample);
+
 export interface Project {
   name: string;
   tagline: string;
   url: string;
-  liveUrl?: string;
-  liveMock?: boolean;
+  live?: LiveLink;
   language: string;
   topics: string[];
   features: string[];
-  screenshots?: { desktop: string; mobile: string };
-  api?: { method: string; path: string; request?: string; response: string };
+  visual: ProjectVisual;
+  reverse: boolean;
 }
 
-export const projects: Project[] = [
+const PLACEHOLDER_URL = 'https://example.com';
+
+const liveLabels = { site: 'Ir a la página →', mock: 'Ir al mock →' } as const;
+
+const live = (kind: LiveLink['kind'], url = PLACEHOLDER_URL): LiveLink => ({
+  url,
+  kind,
+  label: liveLabels[kind],
+});
+
+const screenshots = (name: string): ProjectVisual => ({
+  kind: 'screenshots',
+  desktop: `/assets/screenshots/${name}/desktop.png`,
+  mobile: `/assets/screenshots/${name}/mobile.png`,
+});
+
+type ProjectInput = Omit<Project, 'url' | 'reverse'>;
+
+const projectInputs: ProjectInput[] = [
   {
     name: 'publi',
-    liveUrl: 'https://example.com',
-    liveMock: false,
+    live: live('site'),
     tagline:
       'Mis resúmenes de los libros que leo, mis ensayos y mis opiniones sueltas — todo escrito por mí, publicado con un .md y un push.',
-    url: 'https://github.com/juanhdzma/publi',
     language: 'Astro',
     topics: ['blog', 'docker', 'self-hosted', 'static-site'],
     features: [
@@ -26,18 +60,13 @@ export const projects: Project[] = [
       'Ensayos y citas sueltas que voy escribiendo, organizados por categoría',
       'Sin CMS ni base de datos: el contenido vive versionado en git como markdown',
     ],
-    screenshots: {
-      desktop: '/assets/screenshots/publi/desktop.png',
-      mobile: '/assets/screenshots/publi/mobile.png',
-    },
+    visual: screenshots('publi'),
   },
   {
     name: 'moni',
-    liveUrl: 'https://example.com',
-    liveMock: true,
+    live: live('mock'),
     tagline:
       'Tracker de finanzas personales self-hosted — transacciones, deudas, inversiones y activos en un solo dashboard.',
-    url: 'https://github.com/juanhdzma/moni',
     language: 'JavaScript',
     topics: ['docker', 'self-hosted', 'personal-finance', 'expense-tracker'],
     features: [
@@ -45,18 +74,13 @@ export const projects: Project[] = [
       'Deudas (créditos y tarjetas) con cuotas, intereses y liquidación',
       'Inversiones fixed-rate y variables con tracking de rendimiento',
     ],
-    screenshots: {
-      desktop: '/assets/screenshots/moni/desktop.png',
-      mobile: '/assets/screenshots/moni/mobile.png',
-    },
+    visual: screenshots('moni'),
   },
   {
     name: 'stocki',
-    liveUrl: 'https://example.com',
-    liveMock: true,
+    live: live('mock'),
     tagline:
       'Watchlist de research bursátil — fundamentales, insider trades y un score compuesto por ticker.',
-    url: 'https://github.com/juanhdzma/stocki',
     language: 'Python',
     topics: ['docker', 'self-hosted', 'investing', 'stock-market'],
     features: [
@@ -64,18 +88,13 @@ export const projects: Project[] = [
       'Datos de Yahoo Finance y OpenInsider, refrescables por ticker',
       'Vista de detalle por ticker: price target, revenue/net income, ratios clave',
     ],
-    screenshots: {
-      desktop: '/assets/screenshots/stocki/desktop.png',
-      mobile: '/assets/screenshots/stocki/mobile.png',
-    },
+    visual: screenshots('stocki'),
   },
   {
     name: 'fondi',
-    liveUrl: 'https://example.com',
-    liveMock: true,
+    live: live('mock'),
     tagline:
       'Dashboard para un fondo de inversión mutuo entre varios participantes — shares, valor y retornos en USD/COP.',
-    url: 'https://github.com/juanhdzma/fondi',
     language: 'JavaScript',
     topics: ['docker', 'self-hosted', 'dashboard', 'mutual-fund'],
     features: [
@@ -83,16 +102,12 @@ export const projects: Project[] = [
       'Ganancia acumulada del fondo y de cada participante, en USD y COP',
       'Panel admin con registro de movimientos y export/import a .xlsx',
     ],
-    screenshots: {
-      desktop: '/assets/screenshots/fondi/desktop.png',
-      mobile: '/assets/screenshots/fondi/mobile.png',
-    },
+    visual: screenshots('fondi'),
   },
   {
     name: 'automati',
     tagline:
       'Hub de automatización personal — un API sobre Home Assistant para toggles, timers y datos de widgets iOS.',
-    url: 'https://github.com/juanhdzma/automati',
     language: 'Python',
     topics: ['docker', 'home-automation', 'self-hosted', 'ios-widgets'],
     features: [
@@ -100,7 +115,8 @@ export const projects: Project[] = [
       'Timers de apagado idempotentes: sin estado que romper si el device ya se apagó a mano',
       'Sin frontend — solo API, consumida por un widget de iOS y Home Assistant',
     ],
-    api: {
+    visual: {
+      kind: 'api',
       method: 'POST',
       path: '/smart-home/timer',
       request: '{ "item": "fan", "seconds": 7200 }',
@@ -109,3 +125,9 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export const projects: Project[] = projectInputs.map((project, index) => ({
+  ...project,
+  url: repoUrl(project.name),
+  reverse: index % 2 === 1,
+}));
