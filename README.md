@@ -6,6 +6,8 @@ Landing personal con los proyectos self-hosted (moni, stocki, fondi, publi, auto
 
 - Node >= 22.23.4
 
+Licencia: AGPL-3.0.
+
 ## Desarrollo
 
 ```sh
