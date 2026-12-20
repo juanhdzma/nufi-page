@@ -3,3 +3,8 @@ services:
     image: ghcr.io/juanhdzma/nufi-page:latest
     container_name: nufi-page
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
