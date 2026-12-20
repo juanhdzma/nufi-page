@@ -2,7 +2,7 @@ import type { Project } from './projects';
 
 export const SITE_NAME = 'Nufi';
 export const SITE_DOMAIN = 'nufi.com.co';
-export const GITHUB_OWNER = 'juanhdzma';
+const GITHUB_OWNER = 'juanhdzma';
 
 const GITHUB_URL = `https://github.com/${GITHUB_OWNER}`;
 const SELF_HOSTED_TOPIC = 'self-hosted';
@@ -33,6 +33,8 @@ export const pages = {
   notFound: {
     title: pageTitle('No encontrada'),
     description: 'La página que buscas no existe.',
+    heading: 'Página no encontrada',
+    subtitle: 'La ruta que buscas no existe o cambió de lugar.',
   },
 };
 

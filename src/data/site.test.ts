@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { navTabs, pages, pageTitle, projectsHero, repoUrl, technicalTestsHero } from './site';
+import { labels, navTabs, pages, pageTitle, projectsHero, repoUrl, technicalTestsHero } from './site';
 import { projects, type Project } from './projects';
 
 const withLanguages = (...languages: string[]): Project[] =>
@@ -17,6 +17,13 @@ describe('projectsHero', () => {
     const mixed = [projects[0], { ...projects[0], topics: ['docker'] }];
     expect(projectsHero(mixed).stats[1].value).toBe('50%');
     expect(projectsHero(projects).stats[1].value).toBe('100%');
+  });
+
+  it('rounds the self-hosted share to the nearest integer', () => {
+    const selfHosted = projects[0];
+    const other = { ...selfHosted, topics: ['docker'] };
+    expect(projectsHero([selfHosted, other, other]).stats[1].value).toBe('33%');
+    expect(projectsHero([selfHosted, selfHosted, other]).stats[1].value).toBe('67%');
   });
 
   it('reports zero projects and 0% self-hosted for an empty list', () => {
@@ -60,5 +67,20 @@ describe('pages and navigation', () => {
       ['projects', '/'],
       ['tests', '/pruebas-tecnicas/'],
     ]);
+  });
+
+  it('has the 404 and listing copy', () => {
+    expect(pages.notFound.heading).toBe('Página no encontrada');
+    expect(pages.notFound.subtitle).toBe('La ruta que buscas no existe o cambió de lugar.');
+    expect(pages.notFound.description).toBe('La página que buscas no existe.');
+    expect(pages.projects.description).toContain('self-hosted');
+  });
+
+  it('builds labels', () => {
+    expect(labels.projectRepoLink).toBe('Ver en GitHub →');
+    expect(labels.testRepoLink).toBe('Ver repo →');
+    expect(labels.desktopAlt('moni')).toBe('moni — vista de escritorio');
+    expect(labels.mobileAlt('moni')).toBe('moni — vista mobile');
+    expect(labels.logoAlt('Acme')).toBe('Acme logo');
   });
 });

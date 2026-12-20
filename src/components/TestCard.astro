@@ -18,6 +18,7 @@ const { test } = Astro.props;
   style={`--brand: ${test.color}; --brand-light: color-mix(in oklab, ${test.color}, white 55%)`}
 >
   <span
+    aria-hidden="true"
     class="hidden shrink-0 text-hero font-bold text-muted transition-colors group-hover:text-line-hover card:block"
     >{test.number}</span
   >

@@ -8,6 +8,6 @@ import { pages } from '../data/site';
 <BaseLayout title={pages.notFound.title} description={pages.notFound.description}>
   <NavBar />
   <main>
-    <PageHero title="Página no encontrada" subtitle="La ruta que buscas no existe o cambió de lugar." />
+    <PageHero title={pages.notFound.heading} subtitle={pages.notFound.subtitle} />
   </main>
 </BaseLayout>

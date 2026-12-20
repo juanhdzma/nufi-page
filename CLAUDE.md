@@ -14,5 +14,5 @@ Estructura y capas detalladas en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). L
 
 ## Reglas del repo
 
-- Contenido nuevo (proyecto, prueba técnica) se agrega solo en `src/data/`.
+- Contenido nuevo (proyecto, prueba técnica) se agrega solo en `src/data/` (más sus capturas o logos en `public/assets/`).
 - `live` (botón al sitio en vivo) es opcional: solo `publi` lo tiene. No agregues links placeholder.

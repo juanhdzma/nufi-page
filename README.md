@@ -35,7 +35,7 @@
 
 | I want to... | Run |
 |---|---|
-| Work on the site | `npm install && npm run dev` (Node 24 or newer) |
+| Work on the site | `npm install && npm run dev` (Node 26 or newer) |
 | Run the data tests | `npm test` |
 | Build static output | `npm run build` (writes `dist/`) |
 | Preview the build | `npm run preview` |
