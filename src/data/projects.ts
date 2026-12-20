@@ -1,4 +1,4 @@
-import { repoUrl } from './constants';
+import { repoUrl, SITE_DOMAIN } from './site';
 
 export interface TerminalExample {
   method: string;
@@ -7,12 +7,12 @@ export interface TerminalExample {
   response: string;
 }
 
-export interface LiveLink {
+interface LiveLink {
   url: string;
   label: string;
 }
 
-export type ProjectVisual =
+type ProjectVisual =
   | { kind: 'screenshots'; desktop: string; mobile: string }
   | ({ kind: 'terminal' } & TerminalExample);
 
@@ -39,7 +39,7 @@ type ProjectInput = Omit<Project, 'url' | 'reverse'>;
 const projectInputs: ProjectInput[] = [
   {
     name: 'publi',
-    live: { url: 'https://publi.nufi.com.co', label: 'Ir a la página →' },
+    live: { url: `https://publi.${SITE_DOMAIN}`, label: 'Ir a la página →' },
     tagline:
       'Mis resúmenes de los libros que leo, mis ensayos y mis opiniones sueltas — todo escrito por mí, publicado con un .md y un push.',
     language: 'Astro',
@@ -131,8 +131,10 @@ const projectInputs: ProjectInput[] = [
   },
 ];
 
+export const isReversed = (index: number) => index % 2 === 1;
+
 export const projects: Project[] = projectInputs.map((project, index) => ({
   ...project,
   url: repoUrl(project.name),
-  reverse: index % 2 === 1,
+  reverse: isReversed(index),
 }));

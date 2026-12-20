@@ -3,14 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NavBar from '../components/NavBar.astro';
 import PageHero from '../components/PageHero.astro';
 import TestCard from '../components/TestCard.astro';
-import { pageTitle } from '../data/site';
-import { technicalTests, technicalTestsHero } from '../data/technicalTests';
+import { pages, technicalTestsHero } from '../data/site';
+import { technicalTests } from '../data/technicalTests';
 ---
 
-<BaseLayout
-  title={pageTitle('Pruebas técnicas')}
-  description="Pruebas técnicas resueltas para procesos de selección: backend, data engineering y data science."
->
+<BaseLayout title={pages.tests.title} description={pages.tests.description}>
   <NavBar active="tests" />
 
   <PageHero title={technicalTestsHero.title} subtitle={technicalTestsHero.subtitle} />

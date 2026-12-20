@@ -1,24 +1,25 @@
 ---
-import { SITE_NAME } from '../data/constants';
+import { SITE_NAME } from '../data/site';
 import { navTabs, type NavTabId } from '../data/site';
 
 interface Props {
-  active: NavTabId;
+  active?: NavTabId;
 }
 
 const { active } = Astro.props;
 ---
 
 <nav
-  class="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-bg/85 px-3 py-3 backdrop-blur-md min-[481px]:gap-8 min-[481px]:p-4 min-[481px]:px-8"
+  aria-label="Principal"
+  class="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-bg/85 px-3 py-3 backdrop-blur-md nav:gap-8 nav:p-4 nav:px-8"
 >
-  <a class="text-xs font-bold text-fg no-underline min-[481px]:text-base" href="/">{SITE_NAME}</a>
-  <ul class="flex list-none gap-3 min-[481px]:gap-8">
+  <a class="relative text-xs font-bold after:absolute after:-inset-y-3.5 after:inset-x-0 after:content-[''] text-fg no-underline nav:text-base" href="/">{SITE_NAME}</a>
+  <ul class="flex list-none gap-3 nav:gap-8">
     {
       navTabs.map((tab) => (
         <li>
           <a
-            class="inline-block whitespace-nowrap border-b-2 border-transparent py-2 text-xs text-fg-2 no-underline hover:text-fg aria-[current=page]:border-accent aria-[current=page]:text-accent min-[481px]:text-sm"
+            class="relative inline-block whitespace-nowrap after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] border-b-2 border-transparent py-2 text-xs text-fg-2 no-underline hover:text-fg aria-[current=page]:border-accent aria-[current=page]:text-accent nav:text-sm"
             href={tab.href}
             aria-current={tab.id === active ? 'page' : undefined}
           >

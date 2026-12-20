@@ -1,4 +1,4 @@
-import { repoUrl } from './constants';
+import { repoUrl } from './site';
 
 export interface TechnicalTest {
   number: string;
@@ -62,15 +62,11 @@ const inputs: TechnicalTestInput[] = [
   },
 ];
 
+export const formatTestNumber = (index: number) => String(index + 1).padStart(2, '0');
+
 export const technicalTests: TechnicalTest[] = inputs.map(({ repo, company, ...test }, index) => ({
   ...test,
   ...companies[company],
   url: repoUrl(repo),
-  number: String(index + 1).padStart(2, '0'),
+  number: formatTestNumber(index),
 }));
-
-export const technicalTestsHero = {
-  title: 'Pruebas técnicas',
-  subtitle:
-    'Ejercicios resueltos para procesos de selección — cada uno con su propio enfoque y trade-offs, documentados en el repo.',
-};

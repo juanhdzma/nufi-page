@@ -1,16 +1,15 @@
 ---
-import { SITE_NAME } from '../data/constants';
+import { SITE_NAME } from '../data/site';
 
 interface Props {
   title: string;
   subtitle: string;
-  id?: string;
 }
 
-const { title, subtitle, id } = Astro.props;
+const { title, subtitle } = Astro.props;
 ---
 
-<header class="relative mx-auto max-w-page overflow-clip px-8 pt-16 pb-12 text-center" id={id}>
+<header class="relative mx-auto max-w-page overflow-clip px-8 pt-16 pb-12 text-center">
   <div
     class="pointer-events-none absolute top-[-120px] left-1/2 -z-10 h-80 w-160 -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--color-accent)_15%,transparent),transparent_70%)]"
   >

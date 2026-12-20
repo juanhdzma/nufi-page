@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../data/projects';
+import { labels } from '../data/site';
 import Chip from './Chip.astro';
 import PhoneFrame from './PhoneFrame.astro';
 import TerminalFrame from './TerminalFrame.astro';
@@ -15,12 +16,11 @@ const { visual, live } = project;
 
 <section
   class:list={[
-    'flex items-center gap-16 py-16 not-first:border-t not-first:border-line max-[900px]:flex-col max-[900px]:items-stretch',
+    'flex items-center gap-16 py-16 not-first:border-t not-first:border-line max-stack:flex-col max-stack:items-stretch',
     project.reverse ? 'flex-row-reverse' : 'flex-row',
   ]}
-  id={project.name}
 >
-  <div class="flex-none basis-85 max-[900px]:basis-auto">
+  <div class="flex-none basis-85 max-stack:basis-auto">
     <div class="flex items-baseline gap-3">
       <h2 class="text-xl text-accent">{project.name}</h2>
       <span class="text-xs text-fg-3">{project.language}</span>
@@ -57,7 +57,7 @@ const { visual, live } = project;
         target="_blank"
         rel="noopener noreferrer"
       >
-        Ver en GitHub →
+        {labels.projectRepoLink}
       </a>
     </div>
   </div>
@@ -65,12 +65,12 @@ const { visual, live } = project;
   {
     visual.kind === 'screenshots' ? (
       <div class="relative min-w-0 flex-auto pt-4 pb-8">
-        <div class="drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]">
+        <div class="drop-shadow-hero">
           <WindowFrame>
             <img
               class="block h-auto w-full"
               src={visual.desktop}
-              alt={`${project.name} — vista de escritorio`}
+              alt={labels.desktopAlt(project.name)}
               loading="lazy"
               decoding="async"
             />
@@ -78,11 +78,11 @@ const { visual, live } = project;
         </div>
         <div
           class:list={[
-            'absolute bottom-[-28px] w-32 drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)] max-[900px]:max-w-37.5',
+            'absolute bottom-[-28px] w-32 drop-shadow-phone max-stack:max-w-37.5',
             project.reverse ? 'left-[-14px] rotate-4' : 'right-[-14px] -rotate-4',
           ]}
         >
-          <PhoneFrame src={visual.mobile} alt={`${project.name} — vista mobile`} />
+          <PhoneFrame src={visual.mobile} alt={labels.mobileAlt(project.name)} />
         </div>
       </div>
     ) : (

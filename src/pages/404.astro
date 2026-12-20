@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NavBar from '../components/NavBar.astro';
 import PageHero from '../components/PageHero.astro';
-import { pageTitle } from '../data/site';
+import { pages } from '../data/site';
 ---
 
-<BaseLayout title={pageTitle('No encontrada')} description="La página que buscas no existe.">
-  <NavBar active="projects" />
-  <PageHero title="Página no encontrada" subtitle="La ruta que buscas no existe o cambió de lugar." />
+<BaseLayout title={pages.notFound.title} description={pages.notFound.description}>
+  <NavBar />
+  <main>
+    <PageHero title="Página no encontrada" subtitle="La ruta que buscas no existe o cambió de lugar." />
+  </main>
 </BaseLayout>
