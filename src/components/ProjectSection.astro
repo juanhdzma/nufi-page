@@ -35,9 +35,9 @@ const { visual, live } = project;
         ))
       }
     </ul>
-    <div class="mt-4 flex flex-wrap gap-2">
-      {project.topics.map((topic) => <Chip variant="accent">{topic}</Chip>)}
-    </div>
+    <ul class="mt-4 flex list-none flex-wrap gap-2">
+      {project.topics.map((topic) => <li><Chip variant="accent">{topic}</Chip></li>)}
+    </ul>
     <div class="mt-6 flex flex-wrap items-center gap-6">
       {
         live && (
@@ -48,16 +48,18 @@ const { visual, live } = project;
             rel="noopener noreferrer"
           >
             {live.label}
+            <span class="sr-only"> {labels.newTabHint}</span>
           </a>
         )
       }
       <a
-        class="border-b border-line-hover py-1 text-sm text-fg no-underline hover:border-accent hover:text-accent"
+        class="relative border-b border-line-hover py-1 text-sm after:absolute after:-inset-y-3 after:inset-x-0 after:content-[''] text-fg no-underline hover:border-accent hover:text-accent"
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
       >
         {labels.projectRepoLink}
+        <span class="sr-only"> {labels.newTabHint}</span>
       </a>
     </div>
   </div>
@@ -68,7 +70,9 @@ const { visual, live } = project;
         <div class="drop-shadow-hero">
           <WindowFrame>
             <img
-              class="block h-auto w-full"
+              class="block aspect-[8/5] w-full object-cover object-top"
+              width="1280"
+              height="800"
               src={visual.desktop}
               alt={labels.desktopAlt(project.name)}
               loading="lazy"

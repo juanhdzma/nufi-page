@@ -1,4 +1,4 @@
-import { repoUrl } from './site';
+import { ASSETS, repoUrl } from './site';
 
 export interface TechnicalTest {
   number: string;
@@ -13,9 +13,9 @@ export interface TechnicalTest {
 }
 
 const companies = {
-  linktic: { company: 'Linktic', logo: '/assets/logos/linktic.png', color: '#0094ff' },
-  mercadolibre: { company: 'MercadoLibre', logo: '/assets/logos/mercadolibre.png', color: '#ffd101' },
-  habi: { company: 'Habi', logo: '/assets/logos/habi.png', color: '#6a06fa' },
+  linktic: { company: 'Linktic', logo: `${ASSETS}/logos/linktic.png`, color: '#0094ff' },
+  mercadolibre: { company: 'MercadoLibre', logo: `${ASSETS}/logos/mercadolibre.png`, color: '#ffd101' },
+  habi: { company: 'Habi', logo: `${ASSETS}/logos/habi.png`, color: '#6a06fa' },
 };
 
 type TechnicalTestInput = Omit<TechnicalTest, 'number' | 'url' | 'company' | 'logo' | 'color'> & {

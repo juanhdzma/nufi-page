@@ -1,4 +1,4 @@
-import { repoUrl, SITE_DOMAIN } from './site';
+import { ASSETS, repoUrl, SITE_DOMAIN } from './site';
 
 export interface TerminalExample {
   method: string;
@@ -30,8 +30,8 @@ export interface Project {
 
 const screenshots = (name: string): ProjectVisual => ({
   kind: 'screenshots',
-  desktop: `/assets/screenshots/${name}/desktop.png`,
-  mobile: `/assets/screenshots/${name}/mobile.png`,
+  desktop: `${ASSETS}/screenshots/${name}/desktop.png`,
+  mobile: `${ASSETS}/screenshots/${name}/mobile.png`,
 });
 
 type ProjectInput = Omit<Project, 'url' | 'reverse'>;
@@ -131,10 +131,8 @@ const projectInputs: ProjectInput[] = [
   },
 ];
 
-export const isReversed = (index: number) => index % 2 === 1;
-
 export const projects: Project[] = projectInputs.map((project, index) => ({
   ...project,
   url: repoUrl(project.name),
-  reverse: isReversed(index),
+  reverse: index % 2 === 1,
 }));

@@ -7,8 +7,8 @@ interface Props {
 const { src, alt } = Astro.props;
 ---
 
-<div class="mx-auto max-w-55 rounded-[20px] border border-line bg-card p-1">
-  <div class="aspect-[390/844] overflow-hidden rounded-md bg-bg">
-    <img class="block size-full object-cover object-top" src={src} alt={alt} loading="lazy" decoding="async" />
+<div class="mx-auto max-w-phone rounded-phone border border-line bg-card p-1">
+  <div class="aspect-phone overflow-hidden rounded-md bg-bg">
+    <img class="block size-full object-cover object-top" src={src} alt={alt} width="390" height="844" loading="lazy" decoding="async" />
   </div>
 </div>

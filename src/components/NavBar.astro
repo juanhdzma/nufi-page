@@ -1,6 +1,5 @@
 ---
-import { SITE_NAME } from '../data/site';
-import { navTabs, type NavTabId } from '../data/site';
+import { SITE_NAME, homeHref, labels, navTabs, type NavTabId } from '../data/site';
 
 interface Props {
   active?: NavTabId;
@@ -10,10 +9,10 @@ const { active } = Astro.props;
 ---
 
 <nav
-  aria-label="Principal"
+  aria-label={labels.navAriaLabel}
   class="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-bg/85 px-3 py-3 backdrop-blur-md nav:gap-8 nav:p-4 nav:px-8"
 >
-  <a class="relative text-xs font-bold after:absolute after:-inset-y-3.5 after:inset-x-0 after:content-[''] text-fg no-underline nav:text-base" href="/">{SITE_NAME}</a>
+  <a class="relative text-xs font-bold after:absolute after:-inset-y-3.5 after:inset-x-0 after:content-[''] text-fg no-underline nav:text-base" href={homeHref}>{SITE_NAME}</a>
   <ul class="flex list-none gap-3 nav:gap-8">
     {
       navTabs.map((tab) => (

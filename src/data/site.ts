@@ -4,6 +4,8 @@ export const SITE_NAME = 'Nufi';
 export const SITE_DOMAIN = 'nufi.com.co';
 const GITHUB_OWNER = 'juanhdzma';
 
+export const ASSETS = '/assets';
+
 const GITHUB_URL = `https://github.com/${GITHUB_OWNER}`;
 const SELF_HOSTED_TOPIC = 'self-hosted';
 const CONTAINER_TOOL = 'Docker';
@@ -18,15 +20,19 @@ export const navTabs = [
 
 export type NavTabId = (typeof navTabs)[number]['id'];
 
+const tab = (id: NavTabId) => navTabs.find((candidate) => candidate.id === id)!;
+
+export const homeHref = tab('projects').href;
+
 export const pageTitle = (title: string) => `${SITE_NAME} — ${title}`;
 
 export const pages = {
   projects: {
-    title: pageTitle(navTabs[0].label),
+    title: pageTitle(tab('projects').label),
     description: 'Proyectos personales self-hosted: finanzas, inversiones, automatización y más.',
   },
   tests: {
-    title: pageTitle(navTabs[1].label),
+    title: pageTitle(tab('tests').label),
     description:
       'Pruebas técnicas resueltas para procesos de selección: backend, data engineering y data science.',
   },
@@ -43,7 +49,9 @@ export const labels = {
   testRepoLink: 'Ver repo →',
   desktopAlt: (name: string) => `${name} — vista de escritorio`,
   mobileAlt: (name: string) => `${name} — vista mobile`,
-  logoAlt: (company: string) => `${company} logo`,
+  logoAlt: (company: string) => `Logo de ${company}`,
+  navAriaLabel: 'Principal',
+  newTabHint: '(se abre en una pestaña nueva)',
 };
 
 const listFormat = new Intl.ListFormat('es', { style: 'long', type: 'conjunction' });
@@ -63,7 +71,7 @@ export const projectsHero = (projects: Project[]) => {
 };
 
 export const technicalTestsHero = {
-  title: navTabs[1].label,
+  title: tab('tests').label,
   subtitle:
     'Ejercicios resueltos para procesos de selección — cada uno con su propio enfoque y trade-offs, documentados en el repo.',
 };
