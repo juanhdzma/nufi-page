@@ -19,4 +19,4 @@ Sitio estático (Astro + Tailwind CSS v4) con los proyectos personales y las pru
 ## Reglas del repo
 
 - Contenido nuevo (proyecto, prueba técnica) se agrega solo en `src/data/`.
-- Los links `live` placeholder apuntan a `https://example.com` (constante `PLACEHOLDER_URL` en `src/data/projects.ts`) hasta tener la URL real.
+- `live` (botón al sitio en vivo) es opcional: solo `publi` lo tiene. No agregues links placeholder.

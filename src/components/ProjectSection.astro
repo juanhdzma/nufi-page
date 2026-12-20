@@ -11,11 +11,6 @@ interface Props {
 
 const { project } = Astro.props;
 const { visual, live } = project;
-
-const liveStyles = {
-  site: 'bg-accent text-cta-fg shadow-cta hover:shadow-cta-hover',
-  mock: 'border border-dashed border-warning/40 text-warning hover:bg-warning/15',
-};
 ---
 
 <section
@@ -47,7 +42,7 @@ const liveStyles = {
       {
         live && (
           <a
-            class:list={['rounded-sm px-4 py-2 text-sm no-underline', liveStyles[live.kind]]}
+            class="rounded-sm bg-accent px-4 py-2 text-sm text-cta-fg no-underline shadow-cta hover:shadow-cta-hover"
             href={live.url}
             target="_blank"
             rel="noopener noreferrer"

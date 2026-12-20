@@ -9,7 +9,6 @@ export interface TerminalExample {
 
 export interface LiveLink {
   url: string;
-  kind: 'site' | 'mock';
   label: string;
 }
 
@@ -29,16 +28,6 @@ export interface Project {
   reverse: boolean;
 }
 
-const PLACEHOLDER_URL = 'https://example.com';
-
-const liveLabels = { site: 'Ir a la página →', mock: 'Ir al mock →' } as const;
-
-const live = (kind: LiveLink['kind'], url = PLACEHOLDER_URL): LiveLink => ({
-  url,
-  kind,
-  label: liveLabels[kind],
-});
-
 const screenshots = (name: string): ProjectVisual => ({
   kind: 'screenshots',
   desktop: `/assets/screenshots/${name}/desktop.png`,
@@ -50,7 +39,7 @@ type ProjectInput = Omit<Project, 'url' | 'reverse'>;
 const projectInputs: ProjectInput[] = [
   {
     name: 'publi',
-    live: live('site', 'https://publi.nufi.com.co'),
+    live: { url: 'https://publi.nufi.com.co', label: 'Ir a la página →' },
     tagline:
       'Mis resúmenes de los libros que leo, mis ensayos y mis opiniones sueltas — todo escrito por mí, publicado con un .md y un push.',
     language: 'Astro',
@@ -64,7 +53,6 @@ const projectInputs: ProjectInput[] = [
   },
   {
     name: 'moni',
-    live: live('mock'),
     tagline:
       'Tracker de finanzas personales self-hosted — transacciones, deudas, inversiones y activos en un solo dashboard.',
     language: 'JavaScript',
@@ -78,7 +66,6 @@ const projectInputs: ProjectInput[] = [
   },
   {
     name: 'stocki',
-    live: live('mock'),
     tagline:
       'Watchlist de research bursátil — fundamentales, insider trades y un score compuesto por ticker.',
     language: 'Python',
@@ -92,7 +79,6 @@ const projectInputs: ProjectInput[] = [
   },
   {
     name: 'fondi',
-    live: live('mock'),
     tagline:
       'Dashboard para un fondo de inversión mutuo entre varios participantes — shares, valor y retornos en USD/COP.',
     language: 'JavaScript',
