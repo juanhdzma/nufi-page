@@ -1,6 +1,7 @@
-import type { Project } from './projects';
+import type { Project } from './types';
 
 export const SITE_NAME = 'Nufi';
+export const SITE_LANG = 'es';
 export const SITE_DOMAIN = 'nufi.com.co';
 const GITHUB_OWNER = 'juanhdzma';
 
@@ -54,7 +55,7 @@ export const labels = {
   newTabHint: '(se abre en una pestaña nueva)',
 };
 
-const listFormat = new Intl.ListFormat('es', { style: 'long', type: 'conjunction' });
+const listFormat = new Intl.ListFormat(SITE_LANG, { style: 'long', type: 'conjunction' });
 
 export const projectsHero = (projects: Project[]) => {
   const stackNames = [...new Set([...projects.map((project) => project.language), CONTAINER_TOOL])].sort();

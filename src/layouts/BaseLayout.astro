@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SITE_LANG } from '../data/site';
 
 interface Props {
   title: string;
@@ -11,7 +12,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={SITE_LANG}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

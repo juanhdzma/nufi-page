@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { homeHref, labels, navTabs, pages, pageTitle, projectsHero, repoUrl, technicalTestsHero } from '../site';
-import type { Project } from '../projects';
+import type { Project } from '../types';
 
 const makeProject = (overrides: Partial<Project> = {}): Project => ({
   name: 'demo',
